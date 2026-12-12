@@ -2,267 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hayes Studio · String-art mandalas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayes Studio | Hand-strung mandala art</title>
+<meta name="description" content="String-art mandalas woven from thousands of threads around nails driven into solid wood. Color palettes inspired by nature.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#101216; --panel:#181b21; --fg:#eceff4; --muted:#9aa3b1; --line:#2c313a; --chip:#20242b;
-  --stage-a:#4a505b; --stage-b:#23272e;
-  --font-display:"Space Grotesk","Inter",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
 *{box-sizing:border-box}
-html,body{margin:0}
-[hidden]{display:none !important}
-body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font-body);min-height:100vh;position:relative;overflow-x:hidden;
-  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
-/* dull mandala backdrop: faint rays and rings, drawn in CSS. Swap for your own image later. */
-.bgmandala{position:fixed;left:50%;top:46%;width:min(1500px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;
-  background:repeating-conic-gradient(from 0deg,#1b1e24 0 .35deg,transparent .35deg 6deg),repeating-radial-gradient(circle,transparent 0 46px,#1b1e24 46px 47px);
-  -webkit-mask-image:radial-gradient(circle,#000 8%,transparent 58%);mask-image:radial-gradient(circle,#000 8%,transparent 58%)}
-.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto}
-.sitebar{position:sticky;top:0;z-index:20;display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px;padding:16px 0 12px;background:rgba(16,18,22,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.brand{font:600 20px var(--font-display);color:var(--fg);text-decoration:none;letter-spacing:-.01em}
-.sitebar nav{display:flex;gap:26px}
-.sitebar nav a{color:var(--muted);text-decoration:none;font:500 14px var(--font-body);padding-bottom:4px;border-bottom:2px solid transparent}
-.sitebar nav a:hover{color:var(--fg)}
-.sitebar nav a[aria-current="page"]{color:var(--fg);border-color:var(--fg)}
-
-.hero{padding:48px 0 0;max-width:720px}
-.eyebrow{font:500 12px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font:600 clamp(36px,6vw,64px)/1.04 var(--font-display);letter-spacing:-.02em;margin:10px 0 14px}
-.lede{color:var(--muted);font-size:17px;margin:0;max-width:560px}
-
-.showcase{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
-.card{display:flex;flex-direction:column}
-.card .view{position:relative;height:min(64vh,600px);min-height:360px;background:transparent}
-.card model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent;outline:none}
-.tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);font:600 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:999px}
-.loading{position:absolute;inset:auto 0 12px 0;text-align:center;color:var(--muted);font-size:12px;pointer-events:none}
-.meta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:6px 18px 0}
-.meta h2{font:600 22px var(--font-display);margin:0}
-.meta p{margin:2px 0 0;color:var(--muted);font-size:13px}
-.btn{display:inline-block;text-decoration:none;font:600 13px var(--font-body);color:var(--bg);background:var(--fg);padding:9px 16px;border-radius:9px;white-space:nowrap}
-.btn:hover{opacity:.88}
-.note{color:var(--muted);font-size:13px;margin:18px 2px 0}
-
-.about{max-width:900px;padding:56px 0}
-.about h1{margin-bottom:22px}
-.about p{color:#c8cdd6;font-size:17px;margin:0 0 18px}
-
-.ptabs{display:flex;flex-wrap:nowrap;gap:6px;margin:26px 0 0;padding:3px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ptabs::-webkit-scrollbar{display:none}
-.ptabs button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font:500 14px var(--font-body);padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap}
-.ptabs button:hover{color:var(--fg)}
-.ptabs button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
-.panel{min-height:240px;padding:28px 0}
-.panel h2{font:600 32px var(--font-display);margin:0;letter-spacing:-.01em}
-
-@media (max-width:820px){.showcase{grid-template-columns:1fr}.hero{padding-top:32px}}
-.sitebar .brand,.sitebar nav a{white-space:nowrap}
-@media (max-width:520px){.sitebar nav{gap:14px}.sitebar nav a{font-size:13px}.sitebar .brand{font-size:17px}}
-
-/* ---- scroll-driven build ---- */
-.hero{min-height:62vh}
-.build{position:relative;height:640vh;margin-top:12px}
-.build-pin{position:sticky;top:var(--bar-h,56px);height:calc(100vh - var(--bar-h,56px))}
-.build-head{position:absolute;top:2px;left:0;z-index:3;margin:0;font:600 clamp(44px,7.4vw,104px)/.95 var(--font-display);letter-spacing:-.03em;pointer-events:none}
-.build-view{position:absolute;inset:0}
-.build-view model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent;outline:none;pointer-events:none}
-.hs{position:absolute;display:flex;align-items:center;gap:0;opacity:0;transition:opacity .6s ease;pointer-events:none;white-space:nowrap;transform:translateY(-50%)}
-.hs.on{opacity:1}
-.hs .t{font:500 14px var(--font-body);letter-spacing:.06em;color:#e6e9ef;text-shadow:0 1px 8px #000}
-.hs .ln{position:relative;display:block;width:64px;height:1px;background:rgba(230,233,239,.55)}
-.hs .ln::after{content:"";position:absolute;top:-3px;width:0;height:0;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
-.hs.l{flex-direction:row;transform:translate(-100%,-50%)}
-.hs.l .ln{margin-left:10px}.hs.l .ln::after{right:-1px;border-left:7px solid rgba(230,233,239,.75)}
-.hs.r{flex-direction:row-reverse;transform:translate(0,-50%)}
-.hs.r .ln{margin-right:10px}.hs.r .ln::after{left:-1px;border-right:7px solid rgba(230,233,239,.75)}
-.build-end{position:absolute;right:0;bottom:30px;z-index:3;text-align:right;opacity:0;transition:opacity .6s;pointer-events:none}
-.build-end.on{opacity:1;pointer-events:auto}
-.build-end p{margin:0 0 12px;font:500 15px var(--font-body);letter-spacing:.08em;color:var(--muted)}
-.build-hint{position:absolute;left:0;right:0;bottom:26px;z-index:3;text-align:center;margin:0;font:500 13px var(--font-body);color:var(--muted);transition:opacity .4s}
-.build-track{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line);z-index:3}
-.build-track i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(230,233,239,.6)}
-@media (max-width:820px){.build{height:520vh}.hs .ln{width:34px}.hs .t{font-size:12px}}
-@media (prefers-reduced-motion:reduce){.build{height:auto}.build-pin{position:relative;height:80vh}.build-hint{display:none}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#030E16}
+a{color:inherit;text-decoration:none}
+.nv a:hover{color:#2EE6D0}
+.bt:hover{filter:brightness(1.1)}
+img,svg{max-width:100%}
+@media (max-width:640px){h1{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
-<div class="bgmandala" aria-hidden="true"></div>
-<div class="wrap">
-  <div class="sitebar">
-    <a class="brand" href="index.html">Hayes Studio</a>
-    <nav aria-label="Site">
-      <a href="index.html" id="navDesigns">Designs</a>
-      <a href="collections.html">Collections</a>
-      <a href="studio.html">Color Studio</a>
-      <a href="#about" id="navAbout">About</a>
-    </nav>
-  </div>
-
-  <main id="home">
-    <section class="hero">
-      <div class="eyebrow">String-art mandalas · nail, thread, wood</div>
-      <h1>Thread, nail<br>and light.</h1>
-      <p class="lede">Hand-built mandalas, constructed strand by strand. Drag to turn them, then open one in the Color Studio and make it yours.</p>
-    </section>
-
-    <section class="build" id="build" aria-label="How a mandala is built, step by step">
-      <div class="build-pin">
-        <h2 class="build-head">Development</h2>
-        <div class="build-view">
-          <model-viewer id="bmv" alt="M2 mandala being built, step by step as you scroll" src="models/m2_build.glb?v=3"
-            camera-orbit="-20deg 30deg auto" interpolation-decay="70"
-            shadow-intensity="0" exposure="1.15" environment-image="neutral" loading="eager" interaction-prompt="none" disable-zoom>
-          <div class="hs r" slot="hotspot-board" data-position="0.2 -0.008 0" data-normal="0 1 0" id="hs-board"><span class="t">The board</span><span class="ln"></span></div>
-          <div class="hs r" slot="hotspot-nails" data-position="0.18 0.034 0" data-normal="0 1 0" id="hs-nails"><span class="t">Nails, one by one</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l0" data-position="-0.0970 0.0059 0" data-normal="0 1 0" id="hs-l0"><span class="t">Midnight</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l1" data-position="-0.1080 0.0099 0" data-normal="0 1 0" id="hs-l1"><span class="t">Deep Navy</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l2" data-position="-0.1180 0.0145 0" data-normal="0 1 0" id="hs-l2"><span class="t">Egyptian Blue</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l3" data-position="-0.1300 0.0190 0" data-normal="0 1 0" id="hs-l3"><span class="t">Smart Blue</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l4" data-position="-0.1410 0.0234 0" data-normal="0 1 0" id="hs-l4"><span class="t">Dodger</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l5" data-position="-0.1530 0.0278 0" data-normal="0 1 0" id="hs-l5"><span class="t">Frosted</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l6" data-position="-0.1650 0.0320 0" data-normal="0 1 0" id="hs-l6"><span class="t">Alice Blue</span><span class="ln"></span></div>
-          <div class="hs l" slot="hotspot-l7" data-position="-0.1760 0.0366 0" data-normal="0 1 0" id="hs-l7"><span class="t">Snow White</span><span class="ln"></span></div>
-          </model-viewer>
-        </div>
-        <p class="build-hint" id="bHint">Scroll to begin &darr;</p>
-        <div class="build-end" id="bEnd"><p>Strand by strand.</p><a class="btn" href="#designs">See the designs &darr;</a></div>
-        <div class="build-track" aria-hidden="true"><i id="bBar"></i></div>
-      </div>
-    </section>
-
-    <section class="showcase" id="designs" aria-label="Featured threaded designs">
-      <article class="card">
-        <div class="view">
-          <model-viewer alt="M2 Thread mandala, slowly rotating" src="models/m2_thread.glb"
-            camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
-            auto-rotate auto-rotate-delay="0" rotation-per-second="7deg"
-            camera-orbit="-20deg 25deg auto" min-camera-orbit="auto 25deg auto" max-camera-orbit="auto 80deg auto"
-            shadow-intensity="0" exposure="1.15" environment-image="neutral" loading="eager"></model-viewer>
-          
-        </div>
-        <div class="meta"><div><p>Ø 40 cm · 8 blue rings, wound strand by strand</p></div><a class="btn" href="studio.html#m2:thread">Open in Color Studio</a></div>
-      </article>
-      <article class="card">
-        <div class="view">
-          <model-viewer alt="M4 Thread mandala, slowly rotating" src="models/m4_thread.glb"
-            camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
-            auto-rotate auto-rotate-delay="0" rotation-per-second="-7deg"
-            camera-orbit="25deg 25deg auto" min-camera-orbit="auto 25deg auto" max-camera-orbit="auto 80deg auto"
-            shadow-intensity="0" exposure="1.15" environment-image="neutral" loading="eager"></model-viewer>
-          
-        </div>
-        <div class="meta"><div><p>Ø 60 cm · sunburst rays and rings from thread</p></div><a class="btn" href="studio.html#m4:thread">Open in Color Studio</a></div>
-      </article>
-    </section>
-  </main>
-
-  <main id="about" class="about" hidden>
-    <div class="eyebrow">About</div>
-    <h1>Shane Hayes</h1>
-    <p>Bio coming to your local computers soon...</p>
-    <div class="ptabs" role="tablist" aria-label="Passions"><button type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="passion" data-i="0">Mandalas</button><button type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="passion" data-i="1">Skydive</button><button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="passion" data-i="2">Wingsuit</button><button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="passion" data-i="3">Paraglide</button><button type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="passion" data-i="4">BASE Jump</button><button type="button" role="tab" id="tab-5" aria-selected="false" aria-controls="passion" data-i="5">SCUBA Dive</button><button type="button" role="tab" id="tab-6" aria-selected="false" aria-controls="passion" data-i="6">Travel</button></div>
-    <section id="passion" class="panel" role="tabpanel" aria-labelledby="tab-0"><h2 id="passionTitle">Mandalas</h2></section>
-  </main>
+<div id="top" style="min-height:100%;background:#030E16;color:#F2FAFB;font-family:Inter,sans-serif;overflow:hidden">
+<nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding:20px clamp(16px,5vw,72px)">
+<a href="#top" style="display:flex;align-items:center;gap:10px;font:600 20px Sora,sans-serif;color:#F2FAFB"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#12B5D8" stroke-width="2"/><circle cx="15" cy="15" r="8" fill="none" stroke="#BDFFF1" stroke-width="2"/><circle cx="15" cy="15" r="3" fill="#FFE7A6"/></svg>Hayes Studio</a>
+<div class="nv" style="display:flex;flex-wrap:wrap;gap:8px 28px;font:500 15px Inter,sans-serif"><a href="#shop" style="color:#9FBDC6">Shop</a><a href="#collections" style="color:#9FBDC6">Collections</a><a href="#process" style="color:#9FBDC6">Process</a><a href="#about" style="color:#9FBDC6">About</a><a href="#contact" style="color:#9FBDC6">Contact</a></div>
+<a class="bt" href="#shop" style="padding:12px 20px;border-radius:999px;background:#2EE6D0;color:#030E16;font:600 14px Inter,sans-serif">Shop mandalas</a>
+</nav><section style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:clamp(24px,4vw,56px) clamp(16px,5vw,72px) clamp(48px,6vw,88px);background:radial-gradient(60% 70% at 78% 45%,rgba(30,190,230,.28),transparent 70%)">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:22px"><div style="font: 600 13px Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #9fbdc6">STRING-ART MANDALAS&nbsp; ·&nbsp; THREAD, NAIL, WOOD</div>
+<h1 style="margin:0;font:700 clamp(44px,6.4vw,92px)/.98 Sora,sans-serif;letter-spacing:-.03em"><span style="font-size: clamp(40px,6vw,64px)">Color you can feel</span><br><span style="font-size: clamp(40px,6vw,64px); color: rgb(53, 224, 201)">Strung by hand</span></h1>
+<p style="margin:0;max-width:520px;font:400 19px/1.6 Inter,sans-serif;color:#9FBDC6">String-art mandalas woven from thousands of threads around nails driven into solid wood. Color palettes inspired from nature.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<a class="bt" href="#shop" style="padding:16px 28px;border-radius:999px;background:#2EE6D0;color:#030E16;font:600 16px Inter,sans-serif">Shop mandalas</a>
+<a class="bt" href="#process" style="padding:16px 28px;border-radius:999px;border:1px solid #F2FAFB55;color:#F2FAFB;font:600 16px Inter,sans-serif">See how it is made</a>
+</div></div>
+<div style="flex:1 1 420px;display:flex;justify-content:center"><div style="width:min(600px,100%);filter:drop-shadow(0 0 70px rgba(30,190,230,.28))"><svg viewBox="0 0 1000 1000" role="img" aria-label="String-art mandala" style="display:block;width:100%;height:auto"><defs><radialGradient id="hdw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2118"/><stop offset="1" stop-color="#0f0a06"/></radialGradient></defs><circle cx="500" cy="500" r="496" fill="url(#hdw)"/><path d="M500 30L735 907M541 32L699 926M582 37L661 942M622 46L622 954M661 58L582 963M699 74L541 968M735 93L500 970M770 115L459 968M802 140L418 963M832 168L378 954M860 198L339 942M885 230L301 926M907 265L265 907M926 301L230 885M942 339L198 860M954 378L168 832M963 418L140 802M968 459L115 770M970 500L93 735M968 541L74 699M963 582L58 661M954 622L46 622M942 661L37 582M926 699L32 541M907 735L30 500M885 770L32 459M860 802L37 418M832 832L46 378M802 860L58 339M770 885L74 301M735 907L93 265M699 926L115 230M661 942L140 198M622 954L168 168M582 963L198 140M541 968L230 115M500 970L265 93M459 968L301 74M418 963L339 58M378 954L378 46M339 942L418 37M301 926L459 32M265 907L500 30M230 885L541 32M198 860L582 37M168 832L622 46M140 802L661 58M115 770L699 74M93 735L735 93M74 699L770 115M58 661L802 140M46 622L832 168M37 582L860 198M32 541L885 230M30 500L907 265M32 459L926 301M37 418L942 339M46 378L954 378M58 339L963 418M74 301L968 459M93 265L970 500M115 230L968 541M140 198L963 582M168 168L954 622M198 140L942 661M230 115L926 699M265 93L907 735M301 74L885 770M339 58L860 802M378 46L832 832M418 37L802 860M459 32L770 885" stroke="#063A63" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L860 802M541 32L832 832M582 37L802 860M622 46L770 885M661 58L735 907M699 74L699 926M735 93L661 942M770 115L622 954M802 140L582 963M832 168L541 968M860 198L500 970M885 230L459 968M907 265L418 963M926 301L378 954M942 339L339 942M954 378L301 926M963 418L265 907M968 459L230 885M970 500L198 860M968 541L168 832M963 582L140 802M954 622L115 770M942 661L93 735M926 699L74 699M907 735L58 661M885 770L46 622M860 802L37 582M832 832L32 541M802 860L30 500M770 885L32 459M735 907L37 418M699 926L46 378M661 942L58 339M622 954L74 301M582 963L93 265M541 968L115 230M500 970L140 198M459 968L168 168M418 963L198 140M378 954L230 115M339 942L265 93M301 926L301 74M265 907L339 58M230 885L378 46M198 860L418 37M168 832L459 32M140 802L500 30M115 770L541 32M93 735L582 37M74 699L622 46M58 661L661 58M46 622L699 74M37 582L735 93M32 541L770 115M30 500L802 140M32 459L832 168M37 418L860 198M46 378L885 230M58 339L907 265M74 301L926 301M93 265L942 339M115 230L954 378M140 198L963 418M168 168L968 459M198 140L970 500M230 115L968 541M265 93L963 582M301 74L954 622M339 58L942 661M378 46L926 699M418 37L907 735M459 32L885 770" stroke="#0A74B8" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L942 661M541 32L926 699M582 37L907 735M622 46L885 770M661 58L860 802M699 74L832 832M735 93L802 860M770 115L770 885M802 140L735 907M832 168L699 926M860 198L661 942M885 230L622 954M907 265L582 963M926 301L541 968M942 339L500 970M954 378L459 968M963 418L418 963M968 459L378 954M970 500L339 942M968 541L301 926M963 582L265 907M954 622L230 885M942 661L198 860M926 699L168 832M907 735L140 802M885 770L115 770M860 802L93 735M832 832L74 699M802 860L58 661M770 885L46 622M735 907L37 582M699 926L32 541M661 942L30 500M622 954L32 459M582 963L37 418M541 968L46 378M500 970L58 339M459 968L74 301M418 963L93 265M378 954L115 230M339 942L140 198M301 926L168 168M265 907L198 140M230 885L230 115M198 860L265 93M168 832L301 74M140 802L339 58M115 770L378 46M93 735L418 37M74 699L459 32M58 661L500 30M46 622L541 32M37 582L582 37M32 541L622 46M30 500L661 58M32 459L699 74M37 418L735 93M46 378L770 115M58 339L802 140M74 301L832 168M93 265L860 198M115 230L885 230M140 198L907 265M168 168L926 301M198 140L942 339M230 115L954 378M265 93L963 418M301 74L968 459M339 58L970 500M378 46L968 541M418 37L963 582M459 32L954 622" stroke="#12B5D8" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L970 500M541 32L968 541M582 37L963 582M622 46L954 622M661 58L942 661M699 74L926 699M735 93L907 735M770 115L885 770M802 140L860 802M832 168L832 832M860 198L802 860M885 230L770 885M907 265L735 907M926 301L699 926M942 339L661 942M954 378L622 954M963 418L582 963M968 459L541 968M970 500L500 970M968 541L459 968M963 582L418 963M954 622L378 954M942 661L339 942M926 699L301 926M907 735L265 907M885 770L230 885M860 802L198 860M832 832L168 832M802 860L140 802M770 885L115 770M735 907L93 735M699 926L74 699M661 942L58 661M622 954L46 622M582 963L37 582M541 968L32 541M500 970L30 500M459 968L32 459M418 963L37 418M378 954L46 378M339 942L58 339M301 926L74 301M265 907L93 265M230 885L115 230M198 860L140 198M168 832L168 168M140 802L198 140M115 770L230 115M93 735L265 93M74 699L301 74M58 661L339 58M46 622L378 46M37 582L418 37M32 541L459 32M30 500L500 30M32 459L541 32M37 418L582 37M46 378L622 46M58 339L661 58M74 301L699 74M93 265L735 93M115 230L770 115M140 198L802 140M168 168L832 168M198 140L860 198M230 115L885 230M265 93L907 265M301 74L926 301M339 58L942 339M378 46L954 378M418 37L963 418M459 32L968 459" stroke="#35E0C9" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L942 339M541 32L954 378M582 37L963 418M622 46L968 459M661 58L970 500M699 74L968 541M735 93L963 582M770 115L954 622M802 140L942 661M832 168L926 699M860 198L907 735M885 230L885 770M907 265L860 802M926 301L832 832M942 339L802 860M954 378L770 885M963 418L735 907M968 459L699 926M970 500L661 942M968 541L622 954M963 582L582 963M954 622L541 968M942 661L500 970M926 699L459 968M907 735L418 963M885 770L378 954M860 802L339 942M832 832L301 926M802 860L265 907M770 885L230 885M735 907L198 860M699 926L168 832M661 942L140 802M622 954L115 770M582 963L93 735M541 968L74 699M500 970L58 661M459 968L46 622M418 963L37 582M378 954L32 541M339 942L30 500M301 926L32 459M265 907L37 418M230 885L46 378M198 860L58 339M168 832L74 301M140 802L93 265M115 770L115 230M93 735L140 198M74 699L168 168M58 661L198 140M46 622L230 115M37 582L265 93M32 541L301 74M30 500L339 58M32 459L378 46M37 418L418 37M46 378L459 32M58 339L500 30M74 301L541 32M93 265L582 37M115 230L622 46M140 198L661 58M168 168L699 74M198 140L735 93M230 115L770 115M265 93L802 140M301 74L832 168M339 58L860 198M378 46L885 230M418 37L907 265M459 32L926 301" stroke="#BDFFF1" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L860 198M541 32L885 230M582 37L907 265M622 46L926 301M661 58L942 339M699 74L954 378M735 93L963 418M770 115L968 459M802 140L970 500M832 168L968 541M860 198L963 582M885 230L954 622M907 265L942 661M926 301L926 699M942 339L907 735M954 378L885 770M963 418L860 802M968 459L832 832M970 500L802 860M968 541L770 885M963 582L735 907M954 622L699 926M942 661L661 942M926 699L622 954M907 735L582 963M885 770L541 968M860 802L500 970M832 832L459 968M802 860L418 963M770 885L378 954M735 907L339 942M699 926L301 926M661 942L265 907M622 954L230 885M582 963L198 860M541 968L168 832M500 970L140 802M459 968L115 770M418 963L93 735M378 954L74 699M339 942L58 661M301 926L46 622M265 907L37 582M230 885L32 541M198 860L30 500M168 832L32 459M140 802L37 418M115 770L46 378M93 735L58 339M74 699L74 301M58 661L93 265M46 622L115 230M37 582L140 198M32 541L168 168M30 500L198 140M32 459L230 115M37 418L265 93M46 378L301 74M58 339L339 58M74 301L378 46M93 265L418 37M115 230L459 32M140 198L500 30M168 168L541 32M198 140L582 37M230 115L622 46M265 93L661 58M301 74L699 74M339 58L735 93M378 46L770 115M418 37L802 140M459 32L832 168" stroke="#FFE7A6" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><circle cx="500" cy="500" r="470" fill="none" stroke="#d8d2c4" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 41.0"/></svg></div></div></section><section style="padding:clamp(48px,7vw,96px) clamp(16px,5vw,72px);display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;border-top:1px solid rgba(46,230,208,.2);background:#08202D33">
+<div style="flex:1 1 380px"><div id="process" style="display:flex;flex-direction:column;gap:14px;max-width:720px"><h2 style="margin:0;font:600 clamp(36px,4.6vw,56px)/1.08 Sora,sans-serif;letter-spacing:-.02em">Made by hand</h2><p style="margin:0;font:400 18px/1.6 Inter,sans-serif;color:#9FBDC6">Every mandala is nailed, wound and finished by one pair of hands, from the first nail to the last strand.</p></div></div>
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border-radius:18px;background:#08202D;border:1px solid rgba(46,230,208,.2)"><div style="font:700 15px Sora,sans-serif;color:#2EE6D0;padding-top:2px">01</div><div><h3 style="margin:0 0 6px;font:600 20px Sora,sans-serif">Solid wood boards</h3><p style="margin:0;font:400 16px/1.55 Inter,sans-serif;color:#9FBDC6">Cut, sanded and finished by hand in the shop.</p></div></div><div style="display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border-radius:18px;background:#08202D;border:1px solid rgba(46,230,208,.2)"><div style="font:700 15px Sora,sans-serif;color:#2EE6D0;padding-top:2px">02</div><div><h3 style="margin:0 0 6px;font:600 20px Sora,sans-serif">Nails set one by one</h3><p style="margin:0;font:400 16px/1.55 Inter,sans-serif;color:#9FBDC6">A ring of nails, each one placed by hand and spaced by eye.</p></div></div><div style="display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border-radius:18px;background:#08202D;border:1px solid rgba(46,230,208,.2)"><div style="font:700 15px Sora,sans-serif;color:#2EE6D0;padding-top:2px">03</div><div><h3 style="margin:0 0 6px;font:600 20px Sora,sans-serif">Thread wound strand by strand</h3><p style="margin:0;font:400 16px/1.55 Inter,sans-serif;color:#9FBDC6">Layer over layer until the color deepens.</p></div></div></div></section><section id="collections" style="padding:clamp(48px,7vw,96px) clamp(16px,5vw,72px);display:flex;flex-direction:column;gap:40px;background:#030E16;border-top:1px solid rgba(46,230,208,.2)">
+<div id="shop" style="display:flex;flex-direction:column;gap:14px;max-width:720px"><h2 style="margin:0;font:600 clamp(36px,4.6vw,56px)/1.08 Sora,sans-serif;letter-spacing:-.02em">Collections</h2><p style="margin:0;font:400 18px/1.6 Inter,sans-serif;color:#9FBDC6">Three worlds, strung by hand. Each takes its colors straight from nature: the Amazon jungle, the Caribbean sea, and a vibrant sunset.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:24px"><a href="#shop" style="flex:1 1 300px;max-width:440px;display:flex;flex-direction:column;gap:16px;padding:20px;box-sizing:border-box;border-radius:28px;background:radial-gradient(90% 70% at 50% 30%,rgba(60,220,110,.28),transparent 75%),#08202D;border:1px solid #D4F55F44;color:#F2FAFB">
+<div style="filter:drop-shadow(0 0 40px rgba(60,220,110,.28))"><svg viewBox="0 0 1000 1000" role="img" aria-label="String-art mandala" style="display:block;width:100%;height:auto"><defs><radialGradient id="sAw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2e2016"/><stop offset="1" stop-color="#120b07"/></radialGradient></defs><circle cx="500" cy="500" r="496" fill="url(#sAw)"/><path d="M500 30L691 929M549 33L645 947M598 40L598 960M645 53L549 967M691 71L500 970M735 93L451 967M776 120L402 960M814 151L355 947M849 186L309 929M880 224L265 907M907 265L224 880M929 309L186 849M947 355L151 814M960 402L120 776M967 451L93 735M970 500L71 691M967 549L53 645M960 598L40 598M947 645L33 549M929 691L30 500M907 735L33 451M880 776L40 402M849 814L53 355M814 849L71 309M776 880L93 265M735 907L120 224M691 929L151 186M645 947L186 151M598 960L224 120M549 967L265 93M500 970L309 71M451 967L355 53M402 960L402 40M355 947L451 33M309 929L500 30M265 907L549 33M224 880L598 40M186 849L645 53M151 814L691 71M120 776L735 93M93 735L776 120M71 691L814 151M53 645L849 186M40 598L880 224M33 549L907 265M30 500L929 309M33 451L947 355M40 402L960 402M53 355L967 451M71 309L970 500M93 265L967 549M120 224L960 598M151 186L947 645M186 151L929 691M224 120L907 735M265 93L880 776M309 71L849 814M355 53L814 849M402 40L776 880M451 33L735 907" stroke="#14A04B" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L849 814M549 33L814 849M598 40L776 880M645 53L735 907M691 71L691 929M735 93L645 947M776 120L598 960M814 151L549 967M849 186L500 970M880 224L451 967M907 265L402 960M929 309L355 947M947 355L309 929M960 402L265 907M967 451L224 880M970 500L186 849M967 549L151 814M960 598L120 776M947 645L93 735M929 691L71 691M907 735L53 645M880 776L40 598M849 814L33 549M814 849L30 500M776 880L33 451M735 907L40 402M691 929L53 355M645 947L71 309M598 960L93 265M549 967L120 224M500 970L151 186M451 967L186 151M402 960L224 120M355 947L265 93M309 929L309 71M265 907L355 53M224 880L402 40M186 849L451 33M151 814L500 30M120 776L549 33M93 735L598 40M71 691L645 53M53 645L691 71M40 598L735 93M33 549L776 120M30 500L814 151M33 451L849 186M40 402L880 224M53 355L907 265M71 309L929 309M93 265L947 355M120 224L960 402M151 186L967 451M186 151L970 500M224 120L967 549M265 93L960 598M309 71L947 645M355 53L929 691M402 40L907 735M451 33L880 776" stroke="#6FDB4F" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L947 645M549 33L929 691M598 40L907 735M645 53L880 776M691 71L849 814M735 93L814 849M776 120L776 880M814 151L735 907M849 186L691 929M880 224L645 947M907 265L598 960M929 309L549 967M947 355L500 970M960 402L451 967M967 451L402 960M970 500L355 947M967 549L309 929M960 598L265 907M947 645L224 880M929 691L186 849M907 735L151 814M880 776L120 776M849 814L93 735M814 849L71 691M776 880L53 645M735 907L40 598M691 929L33 549M645 947L30 500M598 960L33 451M549 967L40 402M500 970L53 355M451 967L71 309M402 960L93 265M355 947L120 224M309 929L151 186M265 907L186 151M224 880L224 120M186 849L265 93M151 814L309 71M120 776L355 53M93 735L402 40M71 691L451 33M53 645L500 30M40 598L549 33M33 549L598 40M30 500L645 53M33 451L691 71M40 402L735 93M53 355L776 120M71 309L814 151M93 265L849 186M120 224L880 224M151 186L907 265M186 151L929 309M224 120L947 355M265 93L960 402M309 71L967 451M355 53L970 500M402 40L967 549M451 33L960 598" stroke="#D4F55F" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L967 451M549 33L970 500M598 40L967 549M645 53L960 598M691 71L947 645M735 93L929 691M776 120L907 735M814 151L880 776M849 186L849 814M880 224L814 849M907 265L776 880M929 309L735 907M947 355L691 929M960 402L645 947M967 451L598 960M970 500L549 967M967 549L500 970M960 598L451 967M947 645L402 960M929 691L355 947M907 735L309 929M880 776L265 907M849 814L224 880M814 849L186 849M776 880L151 814M735 907L120 776M691 929L93 735M645 947L71 691M598 960L53 645M549 967L40 598M500 970L33 549M451 967L30 500M402 960L33 451M355 947L40 402M309 929L53 355M265 907L71 309M224 880L93 265M186 849L120 224M151 814L151 186M120 776L186 151M93 735L224 120M71 691L265 93M53 645L309 71M40 598L355 53M33 549L402 40M30 500L451 33M33 451L500 30M40 402L549 33M53 355L598 40M71 309L645 53M93 265L691 71M120 224L735 93M151 186L776 120M186 151L814 151M224 120L849 186M265 93L880 224M309 71L907 265M355 53L929 309M402 40L947 355M451 33L960 402" stroke="#FFD23F" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L907 265M549 33L929 309M598 40L947 355M645 53L960 402M691 71L967 451M735 93L970 500M776 120L967 549M814 151L960 598M849 186L947 645M880 224L929 691M907 265L907 735M929 309L880 776M947 355L849 814M960 402L814 849M967 451L776 880M970 500L735 907M967 549L691 929M960 598L645 947M947 645L598 960M929 691L549 967M907 735L500 970M880 776L451 967M849 814L402 960M814 849L355 947M776 880L309 929M735 907L265 907M691 929L224 880M645 947L186 849M598 960L151 814M549 967L120 776M500 970L93 735M451 967L71 691M402 960L53 645M355 947L40 598M309 929L33 549M265 907L30 500M224 880L33 451M186 849L40 402M151 814L53 355M120 776L71 309M93 735L93 265M71 691L120 224M53 645L151 186M40 598L186 151M33 549L224 120M30 500L265 93M33 451L309 71M40 402L355 53M53 355L402 40M71 309L451 33M93 265L500 30M120 224L549 33M151 186L598 40M186 151L645 53M224 120L691 71M265 93L735 93M309 71L776 120M355 53L814 151M402 40L849 186M451 33L880 224" stroke="#FF6A3D" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><circle cx="500" cy="500" r="470" fill="none" stroke="#d8d2c4" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 49.2"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:4px 8px 8px"><h3 style="margin:0;font:600 24px Sora,sans-serif">The Amazon</h3><p style="margin:0;font:400 16px/1.55 Inter,sans-serif;color:#9FBDC6">Emerald, lime and parrot-yellow threads, wound like light through the canopy.</p><span style="font:600 15px Inter,sans-serif;color:#FFD23F">Shop the collection &rarr;</span></div></a><a href="#shop" style="flex:1 1 300px;max-width:440px;display:flex;flex-direction:column;gap:16px;padding:20px;box-sizing:border-box;border-radius:28px;background:radial-gradient(90% 70% at 50% 30%,rgba(30,190,230,.28),transparent 75%),#08202D;border:1px solid #35E0C944;color:#F2FAFB">
+<div style="filter:drop-shadow(0 0 40px rgba(30,190,230,.28))"><svg viewBox="0 0 1000 1000" role="img" aria-label="String-art mandala" style="display:block;width:100%;height:auto"><defs><radialGradient id="sBw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2118"/><stop offset="1" stop-color="#0f0a06"/></radialGradient></defs><circle cx="500" cy="500" r="496" fill="url(#sBw)"/><path d="M500 30L691 929M549 33L645 947M598 40L598 960M645 53L549 967M691 71L500 970M735 93L451 967M776 120L402 960M814 151L355 947M849 186L309 929M880 224L265 907M907 265L224 880M929 309L186 849M947 355L151 814M960 402L120 776M967 451L93 735M970 500L71 691M967 549L53 645M960 598L40 598M947 645L33 549M929 691L30 500M907 735L33 451M880 776L40 402M849 814L53 355M814 849L71 309M776 880L93 265M735 907L120 224M691 929L151 186M645 947L186 151M598 960L224 120M549 967L265 93M500 970L309 71M451 967L355 53M402 960L402 40M355 947L451 33M309 929L500 30M265 907L549 33M224 880L598 40M186 849L645 53M151 814L691 71M120 776L735 93M93 735L776 120M71 691L814 151M53 645L849 186M40 598L880 224M33 549L907 265M30 500L929 309M33 451L947 355M40 402L960 402M53 355L967 451M71 309L970 500M93 265L967 549M120 224L960 598M151 186L947 645M186 151L929 691M224 120L907 735M265 93L880 776M309 71L849 814M355 53L814 849M402 40L776 880M451 33L735 907" stroke="#0A74B8" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L849 814M549 33L814 849M598 40L776 880M645 53L735 907M691 71L691 929M735 93L645 947M776 120L598 960M814 151L549 967M849 186L500 970M880 224L451 967M907 265L402 960M929 309L355 947M947 355L309 929M960 402L265 907M967 451L224 880M970 500L186 849M967 549L151 814M960 598L120 776M947 645L93 735M929 691L71 691M907 735L53 645M880 776L40 598M849 814L33 549M814 849L30 500M776 880L33 451M735 907L40 402M691 929L53 355M645 947L71 309M598 960L93 265M549 967L120 224M500 970L151 186M451 967L186 151M402 960L224 120M355 947L265 93M309 929L309 71M265 907L355 53M224 880L402 40M186 849L451 33M151 814L500 30M120 776L549 33M93 735L598 40M71 691L645 53M53 645L691 71M40 598L735 93M33 549L776 120M30 500L814 151M33 451L849 186M40 402L880 224M53 355L907 265M71 309L929 309M93 265L947 355M120 224L960 402M151 186L967 451M186 151L970 500M224 120L967 549M265 93L960 598M309 71L947 645M355 53L929 691M402 40L907 735M451 33L880 776" stroke="#12B5D8" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L947 645M549 33L929 691M598 40L907 735M645 53L880 776M691 71L849 814M735 93L814 849M776 120L776 880M814 151L735 907M849 186L691 929M880 224L645 947M907 265L598 960M929 309L549 967M947 355L500 970M960 402L451 967M967 451L402 960M970 500L355 947M967 549L309 929M960 598L265 907M947 645L224 880M929 691L186 849M907 735L151 814M880 776L120 776M849 814L93 735M814 849L71 691M776 880L53 645M735 907L40 598M691 929L33 549M645 947L30 500M598 960L33 451M549 967L40 402M500 970L53 355M451 967L71 309M402 960L93 265M355 947L120 224M309 929L151 186M265 907L186 151M224 880L224 120M186 849L265 93M151 814L309 71M120 776L355 53M93 735L402 40M71 691L451 33M53 645L500 30M40 598L549 33M33 549L598 40M30 500L645 53M33 451L691 71M40 402L735 93M53 355L776 120M71 309L814 151M93 265L849 186M120 224L880 224M151 186L907 265M186 151L929 309M224 120L947 355M265 93L960 402M309 71L967 451M355 53L970 500M402 40L967 549M451 33L960 598" stroke="#35E0C9" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L967 451M549 33L970 500M598 40L967 549M645 53L960 598M691 71L947 645M735 93L929 691M776 120L907 735M814 151L880 776M849 186L849 814M880 224L814 849M907 265L776 880M929 309L735 907M947 355L691 929M960 402L645 947M967 451L598 960M970 500L549 967M967 549L500 970M960 598L451 967M947 645L402 960M929 691L355 947M907 735L309 929M880 776L265 907M849 814L224 880M814 849L186 849M776 880L151 814M735 907L120 776M691 929L93 735M645 947L71 691M598 960L53 645M549 967L40 598M500 970L33 549M451 967L30 500M402 960L33 451M355 947L40 402M309 929L53 355M265 907L71 309M224 880L93 265M186 849L120 224M151 814L151 186M120 776L186 151M93 735L224 120M71 691L265 93M53 645L309 71M40 598L355 53M33 549L402 40M30 500L451 33M33 451L500 30M40 402L549 33M53 355L598 40M71 309L645 53M93 265L691 71M120 224L735 93M151 186L776 120M186 151L814 151M224 120L849 186M265 93L880 224M309 71L907 265M355 53L929 309M402 40L947 355M451 33L960 402" stroke="#BDFFF1" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L907 265M549 33L929 309M598 40L947 355M645 53L960 402M691 71L967 451M735 93L970 500M776 120L967 549M814 151L960 598M849 186L947 645M880 224L929 691M907 265L907 735M929 309L880 776M947 355L849 814M960 402L814 849M967 451L776 880M970 500L735 907M967 549L691 929M960 598L645 947M947 645L598 960M929 691L549 967M907 735L500 970M880 776L451 967M849 814L402 960M814 849L355 947M776 880L309 929M735 907L265 907M691 929L224 880M645 947L186 849M598 960L151 814M549 967L120 776M500 970L93 735M451 967L71 691M402 960L53 645M355 947L40 598M309 929L33 549M265 907L30 500M224 880L33 451M186 849L40 402M151 814L53 355M120 776L71 309M93 735L93 265M71 691L120 224M53 645L151 186M40 598L186 151M33 549L224 120M30 500L265 93M33 451L309 71M40 402L355 53M53 355L402 40M71 309L451 33M93 265L500 30M120 224L549 33M151 186L598 40M186 151L645 53M224 120L691 71M265 93L735 93M309 71L776 120M355 53L814 151M402 40L849 186M451 33L880 224" stroke="#FFE7A6" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><circle cx="500" cy="500" r="470" fill="none" stroke="#d8d2c4" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 49.2"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:4px 8px 8px"><h3 style="margin:0;font:600 24px Sora,sans-serif">The Caribbean</h3><p style="margin:0;font:400 16px/1.55 Inter,sans-serif;color:#9FBDC6">Deep water to shallow turquoise, with a flash of sand at the rim.</p><span style="font:600 15px Inter,sans-serif;color:#BDFFF1">Shop the collection &rarr;</span></div></a><a href="#shop" style="flex:1 1 300px;max-width:440px;display:flex;flex-direction:column;gap:16px;padding:20px;box-sizing:border-box;border-radius:28px;background:radial-gradient(90% 70% at 50% 30%,rgba(255,90,60,.30),transparent 75%),#08202D;border:1px solid #FF6B3544;color:#F2FAFB">
+<div style="filter:drop-shadow(0 0 40px rgba(255,90,60,.30))"><svg viewBox="0 0 1000 1000" role="img" aria-label="String-art mandala" style="display:block;width:100%;height:auto"><defs><radialGradient id="sCw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2b1c17"/><stop offset="1" stop-color="#120a08"/></radialGradient></defs><circle cx="500" cy="500" r="496" fill="url(#sCw)"/><path d="M500 30L691 929M549 33L645 947M598 40L598 960M645 53L549 967M691 71L500 970M735 93L451 967M776 120L402 960M814 151L355 947M849 186L309 929M880 224L265 907M907 265L224 880M929 309L186 849M947 355L151 814M960 402L120 776M967 451L93 735M970 500L71 691M967 549L53 645M960 598L40 598M947 645L33 549M929 691L30 500M907 735L33 451M880 776L40 402M849 814L53 355M814 849L71 309M776 880L93 265M735 907L120 224M691 929L151 186M645 947L186 151M598 960L224 120M549 967L265 93M500 970L309 71M451 967L355 53M402 960L402 40M355 947L451 33M309 929L500 30M265 907L549 33M224 880L598 40M186 849L645 53M151 814L691 71M120 776L735 93M93 735L776 120M71 691L814 151M53 645L849 186M40 598L880 224M33 549L907 265M30 500L929 309M33 451L947 355M40 402L960 402M53 355L967 451M71 309L970 500M93 265L967 549M120 224L960 598M151 186L947 645M186 151L929 691M224 120L907 735M265 93L880 776M309 71L849 814M355 53L814 849M402 40L776 880M451 33L735 907" stroke="#8E1B7B" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L849 814M549 33L814 849M598 40L776 880M645 53L735 907M691 71L691 929M735 93L645 947M776 120L598 960M814 151L549 967M849 186L500 970M880 224L451 967M907 265L402 960M929 309L355 947M947 355L309 929M960 402L265 907M967 451L224 880M970 500L186 849M967 549L151 814M960 598L120 776M947 645L93 735M929 691L71 691M907 735L53 645M880 776L40 598M849 814L33 549M814 849L30 500M776 880L33 451M735 907L40 402M691 929L53 355M645 947L71 309M598 960L93 265M549 967L120 224M500 970L151 186M451 967L186 151M402 960L224 120M355 947L265 93M309 929L309 71M265 907L355 53M224 880L402 40M186 849L451 33M151 814L500 30M120 776L549 33M93 735L598 40M71 691L645 53M53 645L691 71M40 598L735 93M33 549L776 120M30 500L814 151M33 451L849 186M40 402L880 224M53 355L907 265M71 309L929 309M93 265L947 355M120 224L960 402M151 186L967 451M186 151L970 500M224 120L967 549M265 93L960 598M309 71L947 645M355 53L929 691M402 40L907 735M451 33L880 776" stroke="#E6335F" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L947 645M549 33L929 691M598 40L907 735M645 53L880 776M691 71L849 814M735 93L814 849M776 120L776 880M814 151L735 907M849 186L691 929M880 224L645 947M907 265L598 960M929 309L549 967M947 355L500 970M960 402L451 967M967 451L402 960M970 500L355 947M967 549L309 929M960 598L265 907M947 645L224 880M929 691L186 849M907 735L151 814M880 776L120 776M849 814L93 735M814 849L71 691M776 880L53 645M735 907L40 598M691 929L33 549M645 947L30 500M598 960L33 451M549 967L40 402M500 970L53 355M451 967L71 309M402 960L93 265M355 947L120 224M309 929L151 186M265 907L186 151M224 880L224 120M186 849L265 93M151 814L309 71M120 776L355 53M93 735L402 40M71 691L451 33M53 645L500 30M40 598L549 33M33 549L598 40M30 500L645 53M33 451L691 71M40 402L735 93M53 355L776 120M71 309L814 151M93 265L849 186M120 224L880 224M151 186L907 265M186 151L929 309M224 120L947 355M265 93L960 402M309 71L967 451M355 53L970 500M402 40L967 549M451 33L960 598" stroke="#FF6B35" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L967 451M549 33L970 500M598 40L967 549M645 53L960 598M691 71L947 645M735 93L929 691M776 120L907 735M814 151L880 776M849 186L849 814M880 224L814 849M907 265L776 880M929 309L735 907M947 355L691 929M960 402L645 947M967 451L598 960M970 500L549 967M967 549L500 970M960 598L451 967M947 645L402 960M929 691L355 947M907 735L309 929M880 776L265 907M849 814L224 880M814 849L186 849M776 880L151 814M735 907L120 776M691 929L93 735M645 947L71 691M598 960L53 645M549 967L40 598M500 970L33 549M451 967L30 500M402 960L33 451M355 947L40 402M309 929L53 355M265 907L71 309M224 880L93 265M186 849L120 224M151 814L151 186M120 776L186 151M93 735L224 120M71 691L265 93M53 645L309 71M40 598L355 53M33 549L402 40M30 500L451 33M33 451L500 30M40 402L549 33M53 355L598 40M71 309L645 53M93 265L691 71M120 224L735 93M151 186L776 120M186 151L814 151M224 120L849 186M265 93L880 224M309 71L907 265M355 53L929 309M402 40L947 355M451 33L960 402" stroke="#FFB627" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><path d="M500 30L907 265M549 33L929 309M598 40L947 355M645 53L960 402M691 71L967 451M735 93L970 500M776 120L967 549M814 151L960 598M849 186L947 645M880 224L929 691M907 265L907 735M929 309L880 776M947 355L849 814M960 402L814 849M967 451L776 880M970 500L735 907M967 549L691 929M960 598L645 947M947 645L598 960M929 691L549 967M907 735L500 970M880 776L451 967M849 814L402 960M814 849L355 947M776 880L309 929M735 907L265 907M691 929L224 880M645 947L186 849M598 960L151 814M549 967L120 776M500 970L93 735M451 967L71 691M402 960L53 645M355 947L40 598M309 929L33 549M265 907L30 500M224 880L33 451M186 849L40 402M151 814L53 355M120 776L71 309M93 735L93 265M71 691L120 224M53 645L151 186M40 598L186 151M33 549L224 120M30 500L265 93M33 451L309 71M40 402L355 53M53 355L402 40M71 309L451 33M93 265L500 30M120 224L549 33M151 186L598 40M186 151L645 53M224 120L691 71M265 93L735 93M309 71L776 120M355 53L814 151M402 40L849 186M451 33L880 224" stroke="#FFE08A" stroke-width="0.8" stroke-opacity="0.9" fill="none"/><circle cx="500" cy="500" r="470" fill="none" stroke="#d8d2c4" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 49.2"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:4px 8px 8px"><h3 style="margin:0;font:600 24px Sora,sans-serif">The Sunset</h3><p style="margin:0;font:400 16px/1.55 Inter,sans-serif;color:#9FBDC6">Plum to magenta to molten gold, the way the sky goes at the end of a day.</p><span style="font:600 15px Inter,sans-serif;color:#FFB627">Shop the collection &rarr;</span></div></a></div></section><footer style="border-top:1px solid rgba(46,230,208,.2);padding:36px clamp(16px,5vw,72px);display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;font:400 14px Inter,sans-serif;color:#9FBDC6">
+<span>Hayes Studio &middot; Hand-strung mandala art</span><span>Made by hand, one strand at a time.</span></footer>
 </div>
-<script>
-(function(){
-  var home=document.getElementById("home"), about=document.getElementById("about");
-  var nd=document.getElementById("navDesigns"), na=document.getElementById("navAbout");
-  function route(){
-    var a=location.hash==="#about";
-    home.hidden=a; about.hidden=!a;
-    if(a){na.setAttribute("aria-current","page");nd.removeAttribute("aria-current");}
-    else{nd.setAttribute("aria-current","page");na.removeAttribute("aria-current");}
-    window.scrollTo(0,0);
-  }
-  nd.addEventListener("click",function(){ if(location.hash){ history.replaceState(null,"",location.pathname); route(); } });
-  window.addEventListener("hashchange",route);
 
-  var ptabs=document.querySelectorAll(".ptabs button"), ptitle=document.getElementById("passionTitle"), panel=document.getElementById("passion");
-  Array.prototype.forEach.call(ptabs,function(b){
-    b.addEventListener("click",function(){
-      Array.prototype.forEach.call(ptabs,function(o){o.setAttribute("aria-selected",String(o===b));});
-      ptitle.textContent=b.textContent; panel.setAttribute("aria-labelledby",b.id);
-    });
-  });
-  route();
-})();
-</script>
-
-<script>
-(function(){
-  var sec=document.getElementById("build"), mv=document.getElementById("bmv");
-  if(!sec||!mv) return;
-  var $=function(i){return document.getElementById(i);};
-  var nails=[], layers=[], board=null, ready=false, last={};
-  var BOARD_END=0.06, START=0.09, NAILS_END=0.40, LAYERS_END=0.93;
-  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var bar=document.querySelector(".sitebar");
-  function setBar(){document.documentElement.style.setProperty("--bar-h",(bar?bar.offsetHeight:56)+"px");}
-  setBar(); window.addEventListener("resize",setBar);
-  function clamp(v){return v<0?0:v>1?1:v;}
-  function setVis(m,a){
-    var k=m.name, key=a<=0?0:a>=1?2:1+Math.round(a*20);
-    if(last[k]===key) return; last[k]=key;
-    var c=m._c;
-    if(a>=1){ m.setAlphaMode("OPAQUE"); m.pbrMetallicRoughness.setBaseColorFactor(c); }
-    else { m.setAlphaMode("BLEND"); m.pbrMetallicRoughness.setBaseColorFactor([c[0],c[1],c[2],Math.max(0,a)]); }
-  }
-  function collect(){
-    var ms=mv.model.materials;
-    Promise.all(ms.map(function(m){return m.ensureLoaded();})).then(function(){
-      ms.forEach(function(m){
-        m._c=m.pbrMetallicRoughness.baseColorFactor.slice(0,3).concat([1]);
-        if(/^NailArc_/.test(m.name)) nails.push(m);
-        else if(/^Thread_3_\d/.test(m.name)) layers.push(m);
-        else if(/^Board/.test(m.name)) board=m;
-      });
-      var by=function(a,b){return a.name<b.name?-1:1;}; nails.sort(by); layers.sort(by);
-      ready=true; render(progress());
-    });
-  }
-  function progress(){
-    if(reduce) return 1;
-    var r=sec.getBoundingClientRect(), bh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h"))||56;
-    var total=sec.offsetHeight-(window.innerHeight-bh);
-    return clamp((bh-r.top)/Math.max(1,total));
-  }
-  var hsEls={}; Array.prototype.forEach.call(mv.querySelectorAll(".hs"),function(e){hsEls[e.id.replace("hs-","")]=e;});
-  function lab(id,on){ var e=hsEls[id]; if(e) e.classList.toggle("on",!!on); }
-  function render(p){
-    if(!ready) return;
-    $("bBar").style.width=(p*100).toFixed(1)+"%";
-    mv.cameraOrbit=(-20+p*40).toFixed(1)+"deg "+(30+p*20).toFixed(1)+"deg auto";
-    var bf=reduce?1:clamp(p/BOARD_END);
-    if(board) setVis(board,bf);
-    var nf=clamp((p-START)/(NAILS_END-START));
-    nails.forEach(function(m,i){ setVis(m, clamp(nf*nails.length-i)); });
-    var lf=clamp((p-NAILS_END)/(LAYERS_END-NAILS_END))*layers.length;
-    layers.forEach(function(m,i){ setVis(m, clamp((lf-i)/0.7)); });
-    // labels fade in and out with each stage
-    lab("board", !reduce && bf>0.6 && p<START+0.02);
-    lab("nails", !reduce && p>=START+0.02 && p<NAILS_END+0.01);
-    layers.forEach(function(m,i){ lab("l"+i, !reduce && p>=NAILS_END && p<LAYERS_END && Math.floor(lf)===i && lf-i>0.12); });
-    $("bEnd").classList.toggle("on",p>=0.97||reduce);
-    $("bHint").style.opacity=p>0.012?"0":"1";
-  }
-  // safety net: after scrolling stops, re-apply every state in case any update was dropped
-  var settle=0;
-  function onScroll(){ if(!raf) raf=requestAnimationFrame(tick); clearTimeout(settle); settle=setTimeout(function(){last={};render(progress());},180); }
-  var raf=0; function tick(){raf=0;render(progress());}
-  window.addEventListener("scroll",onScroll,{passive:true}); window.addEventListener("resize",onScroll);
-  mv.addEventListener("load",collect);
-  if(mv.loaded&&mv.model) collect();
-  document.querySelector(".build-end .btn").addEventListener("click",function(e){var t=document.getElementById("designs"); if(t){e.preventDefault();t.scrollIntoView({behavior:reduce?"auto":"smooth"});}});
-})();
-</script>
 </body>
 </html>
